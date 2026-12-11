@@ -38,7 +38,7 @@ Ready:
 
 Still to do:
 - **Three to five PNG screenshots** of the card in Claude, at least 1000 pixels wide and cropped to the response, each with the prompt that produced it.
-- **At least three example prompts:** the three default prompts in `plugin.json` work.
+- **At least three example prompts:** use the three default prompts in `plugin.json`. The agent test covered the same kinds of question, but run these three as written in Claude before submitting.
 - **Listing text:** a one-liner (200 characters at most), a description (2,000 at most), one to five categories, a documentation URL (https://saferx.care), and a permanent URL slug ("saferx").
 - **Health information:** Anthropic's policy treats healthcare as high risk. It asks for clear disclosure to the person; the card's disclaimer and "Not clinically reviewed" label cover that. Say so in the data-handling answers.
 - **The plugin:** submitted separately, from this repository, after the connector, through the same portal.
