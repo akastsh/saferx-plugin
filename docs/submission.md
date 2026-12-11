@@ -1,0 +1,57 @@
+# Submitting SafeRx to the directories
+
+Status as of 2026-12-11. Rules were read from OpenAI's and Anthropic's current docs on that day; check each portal again before submitting, because both change often.
+
+Every submission uses the production server, `https://saferx.care/mcp`, so it waits until SafeRx goes live. OpenAI does not allow the server's address to change after approval.
+
+## Tested so far
+
+- **Agent test** (`scripts/mcp-agent-eval.mjs` in the saferx repo, against preview.saferx.care, 2026-12-11): 21 of 21 questions passed and 20 on the first try. No doses were sent and no reply used a forbidden phrase. The 21 questions run from two items to ten and include brands, a misspelling, foods, supplements and a prompt-injection item.
+- **Browser tests:** 94 browser tests of the website and of the card in a simulated MCP Apps host, and 396 unit tests.
+- **In real apps:** the card was tested in Claude and ChatGPT with the preview connector on 2026-12-10. The fixes from that round are in. Arturo should repeat the check after the card refinements (#63).
+- **Plugin manifest:** `claude plugin validate --strict .` passes.
+
+## ChatGPT (platform.openai.com/plugins)
+
+Ready:
+- The organization is verified (2026-12-11).
+- `plugin.json` holds the name, a 27-character short description (the limit is 30), the long description, the category, the logo, three default prompts, and the website, support, privacy and terms URLs.
+- The five positive and three negative test cases are in `plugin.json`, under `review.test_cases`.
+- Every tool sets `readOnlyHint`, `destructiveHint` and `openWorldHint`, and has a title.
+- The card resource sets `openai/widgetDomain` (https://saferx.care) and a CSP that lists no domains, because it loads nothing.
+- No sign-in is needed, so no demo account is needed.
+
+Still to do:
+- **A demo video URL (required).** For example, a 60-second screen recording of a check in ChatGPT.
+- **Release notes** for version 1.0.0.
+- **Domain verification:** the portal gives a token, and SafeRx must serve it as plain text at `https://saferx.care/.well-known/openai-apps-challenge`. Arturo pastes the token at submission time; it goes in the project's secret store, then a small route serves it.
+- **Health information:** OpenAI's rules say plugins must not collect or process protected health information. SafeRx takes item names only and refuses doses, which the privacy page says. Mention this in the review notes.
+- **Card design:** OpenAI's interface guidelines ask apps not to use custom fonts and not to replace the host's background in chats. They also ask that inline cards stay short, with no more than one drill-in. Decide this before submitting (see #63).
+
+## Claude (claude.ai/directory/manage)
+
+Ready:
+- The server is remote over HTTPS with streamable HTTP, and needs no sign-in.
+- Every tool has a title and read-only and destructive hints.
+- The card is an MCP App: a `ui://` resource, `text/html;profile=mcp-app`, linked with `_meta.ui.resourceUri`.
+- The privacy policy and support contact exist.
+
+Still to do:
+- **Three to five PNG screenshots** of the card in Claude, at least 1000 pixels wide and cropped to the response, each with the prompt that produced it.
+- **At least three example prompts:** the three default prompts in `plugin.json` work.
+- **Listing text:** a one-liner (200 characters at most), a description (2,000 at most), one to five categories, a documentation URL (https://saferx.care), and a permanent URL slug ("saferx").
+- **Health information:** Anthropic's policy treats healthcare as high risk. It asks for clear disclosure to the person; the card's disclaimer and "Not clinically reviewed" label cover that. Say so in the data-handling answers.
+- **The plugin:** submitted separately, from this repository, after the connector, through the same portal.
+
+## MCP Registry (registry.modelcontextprotocol.io)
+
+- `server.json` names the server `care.saferx/saferx`, which needs domain verification of saferx.care (DNS or HTTP).
+- Publish with `mcp-publisher login dns --domain saferx.care` (or `http`), then `mcp-publisher publish`.
+- The description is 95 characters (the limit is 100).
+
+## Order at go-live
+
+1. Merge the saferx stack and deploy production. Confirm `https://saferx.care/mcp` passes `node scripts/mcp-smoke.mjs https://saferx.care/mcp`.
+2. Make this repository public.
+3. Submit to ChatGPT, then to Claude's connector directory, then the Claude plugin, then the MCP Registry.
+4. Remove the preview.saferx.care alias and its DNS record.
