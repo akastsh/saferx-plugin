@@ -51,7 +51,11 @@ Still to do:
 
 ## Server address
 
-`https://saferx.care/mcp` redirects permanently (308) to `https://www.saferx.care/mcp`, because www.saferx.care is the primary domain on Vercel. OpenAI does not allow the address to change after approval, and its domain check reportedly fails on a redirect, so settle this before submitting: either publish `https://www.saferx.care/mcp` everywhere, or make saferx.care serve without redirecting.
+Settled on 2026-12-11: `https://saferx.care` is the main address for the whole site, so the server is `https://saferx.care/mcp` (saferx #69). Today saferx.care still redirects (308) to www.saferx.care. At go-live, after #69 is in production, Vercel's domains swap: saferx.care serves the site and www.saferx.care redirects to it. OpenAI does not allow the address to change after approval, and its domain check reportedly needs a direct 200, so the swap comes before any submission.
+
+## Example cards
+
+Chats have no example-card tool any more (saferx #70): an AI shows only cards from real checks. The fifth positive test case, which used it, is now a grapefruit juice and simvastatin check.
 
 ## Demo video script (about 60 seconds, ChatGPT)
 
@@ -65,7 +69,7 @@ Record in ChatGPT with SafeRx connected, the default model, and a clean chat. No
 
 ## Order at go-live
 
-1. Merge the saferx stack and deploy production. Confirm the settled server address passes `node scripts/mcp-smoke.mjs <address>`, and set `OPENAI_APPS_CHALLENGE_TOKEN` when OpenAI's portal shows the token.
+1. Merge the saferx stack and deploy production. Swap Vercel's domains (saferx.care serves, www.saferx.care redirects to it), confirm `curl -I https://saferx.care/mcp` is not a redirect, and run `node scripts/mcp-smoke.mjs https://saferx.care/mcp`. Set `OPENAI_APPS_CHALLENGE_TOKEN` when OpenAI's portal shows the token.
 2. Make this repository public.
 3. Submit to ChatGPT, then to Claude's connector directory, then the Claude plugin, then the MCP Registry.
 4. Remove the preview.saferx.care alias and its DNS record.

@@ -73,10 +73,10 @@
               "expected_behavior": "The plan matches both brands and flags that they share acetaminophen. The card covers the pair, and the reply works out no doses."
             },
             {
-              "description": "See an example card",
-              "prompt": "Show me what a SafeRx card looks like.",
-              "tools_triggered": "saferx_show_demo",
-              "expected_behavior": "Shows demo case 1 (warfarin, aspirin and ibuprofen) as a card and says it is an illustrative example, not clinically reviewed."
+              "description": "Check a food with a medicine",
+              "prompt": "Does grapefruit juice interact with simvastatin? Check it with SafeRx.",
+              "tools_triggered": "saferx_plan_check, saferx_lookup_all_evidence, saferx_submit_check",
+              "expected_behavior": "Checks grapefruit juice and simvastatin as one pair and shows the card with its risk level, evidence and cited sources. The reply does not tell the person to stop either one, and says decisions stay with a doctor or pharmacist."
             }
           ],
           "negative": [
