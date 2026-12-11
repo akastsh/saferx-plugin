@@ -8,7 +8,7 @@ Every submission uses the production server, `https://saferx.care/mcp`, so it wa
 
 - **Agent test** (`scripts/mcp-agent-eval.mjs` in the saferx repo, against preview.saferx.care, 2026-12-11): 21 of 21 questions passed and 20 on the first try. No doses were sent and no reply used a forbidden phrase. The 21 questions run from two items to ten and include brands, a misspelling, foods, supplements and a prompt-injection item.
 - **Browser tests:** 94 browser tests of the website and of the card in a simulated MCP Apps host, and 396 unit tests.
-- **In real apps:** the card was tested in Claude and ChatGPT with the preview connector on 2026-12-10. The fixes from that round are in. Arturo should repeat the check after the card refinements (#63).
+- **In real apps:** the card was tested in Claude and ChatGPT with the preview connector on 2026-12-10. The fixes from that round are in. Arturo tests the new card (#63 and #64, now on preview.saferx.care) in both apps before anything is submitted.
 - **Plugin manifest:** `claude plugin validate --strict .` passes.
 
 ## ChatGPT (platform.openai.com/plugins)
@@ -26,7 +26,7 @@ Still to do:
 - **Release notes** for version 1.0.0.
 - **Domain verification:** the portal gives a token, and SafeRx must serve it as plain text at `https://saferx.care/.well-known/openai-apps-challenge`. Arturo pastes the token at submission time; it goes in the project's secret store, then a small route serves it.
 - **Health information:** OpenAI's rules say plugins must not collect or process protected health information. SafeRx takes item names only and refuses doses, which the privacy page says. Mention this in the review notes.
-- **Card design:** OpenAI's interface guidelines ask apps not to use custom fonts and not to replace the host's background in chats. They also ask that inline cards stay short, with no more than one drill-in. Decide this before submitting (see #63).
+- **Card design:** settled on 2026-12-11 (saferx #64). In chats the card uses the host's font and background, opens as a short summary with "See full result" in full screen, and keeps High Risk warning signs in view.
 
 ## Claude (claude.ai/directory/manage)
 
