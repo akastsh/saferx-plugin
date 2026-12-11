@@ -1,0 +1,21 @@
+{
+  "name": "saferx",
+  "interface": {
+    "displayName": "SafeRx"
+  },
+  "plugins": [
+    {
+      "name": "saferx",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/akastsh/saferx-plugin.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

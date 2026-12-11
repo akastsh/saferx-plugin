@@ -1,0 +1,28 @@
+{
+  "name": "saferx",
+  "displayName": "SafeRx",
+  "version": "1.0.0",
+  "description": "Checks whether two to ten medicines, supplements, foods and drinks may interact. Your AI researches each pair, SafeRx confirms every quote on its cited page against free government evidence, and the result shows as a card. A skill that runs the check and the SafeRx MCP server.",
+  "author": {
+    "name": "SafeRx",
+    "url": "https://saferx.care"
+  },
+  "homepage": "https://saferx.care",
+  "repository": "https://github.com/akastsh/saferx-plugin",
+  "license": "MIT",
+  "keywords": [
+    "medicine",
+    "drug-interactions",
+    "supplements",
+    "health",
+    "pharmacy",
+    "evidence",
+    "fda",
+    "pubmed",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://saferx.care/privacy",
+  "supportUrl": "https://github.com/akastsh/saferx-plugin/issues",
+  "documentationUrl": "https://github.com/akastsh/saferx-plugin#readme",
+  "termsOfServiceUrl": "https://saferx.care/terms"
+}

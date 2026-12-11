@@ -1,0 +1,20 @@
+{
+  "name": "saferx",
+  "owner": {
+    "name": "SafeRx",
+    "url": "https://saferx.care"
+  },
+  "metadata": {
+    "description": "The SafeRx plugin: medicine interaction checks your AI researches and SafeRx verifies."
+  },
+  "plugins": [
+    {
+      "name": "saferx",
+      "source": "./",
+      "description": "Checks whether two to ten medicines, supplements, foods and drinks may interact. Your AI researches each pair, SafeRx confirms every quote on its cited page against free government evidence, and the result shows as a card. A skill that runs the check and the SafeRx MCP server.",
+      "version": "1.0.0",
+      "category": "health",
+      "homepage": "https://saferx.care"
+    }
+  ]
+}

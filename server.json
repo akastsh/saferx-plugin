@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "care.saferx/saferx",
+  "title": "SafeRx",
+  "description": "Checks whether medicines, supplements, foods and drinks may interact, against free government evidence.",
+  "version": "1.0.0",
+  "websiteUrl": "https://saferx.care",
+  "repository": {
+    "url": "https://github.com/akastsh/saferx-plugin",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://saferx.care/mcp/saferx-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "256x256"
+      ]
+    },
+    {
+      "src": "https://saferx.care/mcp/saferx-icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://saferx.care/mcp"
+    }
+  ]
+}

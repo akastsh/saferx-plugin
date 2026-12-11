@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "saferx",
+  "displayName": "SafeRx",
+  "version": "1.0.0",
+  "description": "Checks whether two to ten medicines, supplements, foods and drinks may interact. Your AI researches each pair, SafeRx confirms every quote on its cited page against free government evidence, and the result shows as a card. A skill that runs the check and the SafeRx MCP server.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Check with SafeRx: can I take ibuprofen with warfarin?",
+    "Does alcohol interact with sertraline? Use SafeRx.",
+    "Show me what a SafeRx card looks like."
+  ],
+  "author": {
+    "name": "SafeRx",
+    "url": "https://saferx.care"
+  },
+  "homepage": "https://saferx.care",
+  "repository": "https://github.com/akastsh/saferx-plugin",
+  "license": "MIT",
+  "keywords": [
+    "medicine",
+    "drug-interactions",
+    "supplements",
+    "health",
+    "pharmacy",
+    "evidence",
+    "fda",
+    "pubmed",
+    "mcp"
+  ]
+}

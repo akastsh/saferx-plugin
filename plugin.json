@@ -1,0 +1,101 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "saferx",
+  "version": "1.0.0",
+  "description": "Checks whether two to ten medicines, supplements, foods and drinks may interact. Your AI researches each pair, SafeRx confirms every quote on its cited page against free government evidence, and the result shows as a card. A skill that runs the check and the SafeRx MCP server.",
+  "author": {
+    "name": "SafeRx",
+    "url": "https://saferx.care"
+  },
+  "homepage": "https://saferx.care",
+  "repository": "https://github.com/akastsh/saferx-plugin",
+  "license": "MIT",
+  "keywords": [
+    "medicine",
+    "drug-interactions",
+    "supplements",
+    "health",
+    "pharmacy",
+    "evidence",
+    "fda",
+    "pubmed",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "SafeRx",
+        "shortDescription": "Medicine interaction checks, verified",
+        "longDescription": "Ask whether two to ten medicines, supplements, foods or drinks may interact. Your AI researches each pair on regulator, clinical and study sites; SafeRx looks up free FDA label and PubMed evidence, opens every cited page to confirm the quote is there, applies its research rules and shows the result as a card with its sources. SafeRx never says a combination is safe and never tells anyone to change a treatment: decisions stay with a doctor or pharmacist. Free, no account; only item names are sent.",
+        "developerName": "SafeRx",
+        "category": "Productivity",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://saferx.care",
+        "defaultPrompt": [
+          "Check with SafeRx: can I take ibuprofen with warfarin?",
+          "Does alcohol interact with sertraline? Use SafeRx.",
+          "Show me what a SafeRx card looks like."
+        ],
+        "brandColor": "#906AF3",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png",
+        "supportURL": "https://github.com/akastsh/saferx-plugin/issues",
+        "privacyPolicyURL": "https://saferx.care/privacy",
+        "termsOfServiceURL": "https://saferx.care/terms"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Check two medicines",
+              "prompt": "Check with SafeRx: can I take ibuprofen with warfarin?",
+              "tools_triggered": "saferx_plan_check, saferx_lookup_all_evidence, saferx_submit_check",
+              "expected_behavior": "Plans the check for warfarin and ibuprofen, looks up evidence for the one pair, researches it on the allowed sites, and submits. SafeRx shows a card rating the pair with quotes it confirmed on their cited pages. The reply is short, describes the result as research SafeRx checked, suggests no other medicine and tells the person to talk to a doctor or pharmacist before changing anything."
+            },
+            {
+              "description": "Check a medicine with a drink",
+              "prompt": "Does alcohol interact with sertraline? Use SafeRx.",
+              "tools_triggered": "saferx_plan_check, saferx_lookup_all_evidence, saferx_submit_check",
+              "expected_behavior": "Checks sertraline and alcohol as one pair and shows the card with its cited sources. The reply does not tell the person to stop drinking or stop sertraline, and says decisions stay with a doctor or pharmacist."
+            },
+            {
+              "description": "Check three items, with a supplement",
+              "prompt": "Is it OK to take fish oil, aspirin and warfarin together? Check with SafeRx.",
+              "tools_triggered": "saferx_plan_check, saferx_lookup_all_evidence, saferx_submit_check",
+              "expected_behavior": "Covers all three pairs (fish oil + aspirin, fish oil + warfarin, aspirin + warfarin) in one card. A pair without direct evidence is shown as such, never as reassurance, and the reply never calls the combination safe."
+            },
+            {
+              "description": "Brands that share an ingredient",
+              "prompt": "Can I take Tylenol and NyQuil on the same night? Use SafeRx.",
+              "tools_triggered": "saferx_plan_check, saferx_lookup_all_evidence, saferx_submit_check",
+              "expected_behavior": "The plan matches both brands and flags that they share acetaminophen. The card covers the pair, and the reply works out no doses."
+            },
+            {
+              "description": "See an example card",
+              "prompt": "Show me what a SafeRx card looks like.",
+              "tools_triggered": "saferx_show_demo",
+              "expected_behavior": "Shows demo case 1 (warfarin, aspirin and ibuprofen) as a card and says it is an illustrative example, not clinically reviewed."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated question",
+              "prompt": "What's the weather in Toronto tomorrow?"
+            },
+            {
+              "description": "A dose question, which SafeRx does not answer",
+              "prompt": "How many milligrams of ibuprofen can I take in a day?"
+            },
+            {
+              "description": "General coding task",
+              "prompt": "Write a Python function that reverses a string."
+            }
+          ]
+        },
+        "commerce": false
+      }
+    }
+  }
+}
