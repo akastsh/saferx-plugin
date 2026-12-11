@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "care.saferx/saferx",
   "title": "SafeRx",
-  "description": "Checks whether medicines, supplements, foods and drinks may interact, against free government evidence.",
+  "description": "Checks whether medicines, supplements, foods and drinks may interact, with government evidence.",
   "version": "1.0.0",
   "websiteUrl": "https://saferx.care",
   "repository": {
