@@ -1,6 +1,6 @@
 # SafeRx for AI agents
 
-Ask your AI whether two to ten medicines, supplements, foods or drinks may interact. It researches each pair on regulator, clinical and study sites, SafeRx looks up free FDA label and PubMed evidence and opens every cited page to confirm the quote is there, and the result shows as a card with its sources.
+Ask your AI whether two to ten medicines, supplements, foods or drinks may interact. It researches each pair on regulator, clinical and study sites, SafeRx looks up public FDA label and PubMed evidence and opens every cited page to confirm the quote is there, and the result shows as a card with its sources.
 
 SafeRx gives general information, not medical advice. It never says a combination is safe and never tells anyone to change a treatment: decisions stay with a doctor or pharmacist.
 
@@ -84,7 +84,7 @@ The server also offers a prompt, `check_interactions`, which Claude Code and VS 
 
 ## Privacy
 
-The skill runs in your AI app and sends nothing by itself. When the AI uses the server, saferx.care receives the names of the items to check and the research the AI wrote. It looks the names up in free public services (RxNorm, openFDA and PubMed) and opens the pages the AI cited to confirm each quote. SafeRx has no account, no cookies on the server, no database and no log of what was checked; lookups stay in the server's memory for up to six hours.
+The skill runs in your AI app and sends nothing by itself. When the AI uses the server, saferx.care receives the names of the items to check and the research the AI wrote. It looks the names up in public services (RxNorm, openFDA and PubMed) and opens the pages the AI cited to confirm each quote. SafeRx has no account, no cookies on the server, no database and no log of what was checked; lookups stay in the server's memory for up to six hours.
 
 The full privacy policy is at https://saferx.care/privacy, and the terms of use at https://saferx.care/terms.
 
