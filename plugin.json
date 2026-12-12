@@ -26,9 +26,9 @@
       "interface": {
         "displayName": "SafeRx",
         "shortDescription": "Medicine interaction checks",
-        "longDescription": "Ask whether two to ten medicines, supplements, foods or drinks may interact. Your AI researches each pair on regulator, clinical and study sites; SafeRx looks up free FDA label and PubMed evidence, opens every cited page to confirm the quote is there, applies its research rules and shows the result as a card with its sources. SafeRx never says a combination is safe and never tells anyone to change a treatment: decisions stay with a doctor or pharmacist. Free, no account; only item names are sent.",
+        "longDescription": "Ask whether two to ten medicines, supplements, foods or drinks may interact. Your AI researches each pair on regulator, clinical and study sites; SafeRx looks up public FDA label and PubMed evidence, opens every cited page to confirm the quote is there, applies its research rules and shows the result as a card with its sources. SafeRx never says a combination is safe and never tells anyone to change a treatment: decisions stay with a doctor or pharmacist. No account needed; only item names are sent.",
         "developerName": "SafeRx",
-        "category": "Productivity",
+        "category": "Healthcare",
         "capabilities": [
           "Read"
         ],
