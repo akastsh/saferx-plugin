@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "saferx",
   "version": "1.0.0",
-  "description": "Checks whether two to ten medicines, supplements, foods and drinks may interact. Your AI researches each pair, SafeRx confirms every quote on its cited page against free government evidence, and the result shows as a card. A skill that runs the check and the SafeRx MCP server.",
+  "description": "Checks whether two to ten medicines, supplements, foods and drinks may interact. Your AI researches each pair, SafeRx confirms every quote on its cited page against public government evidence, and the result shows as a card. A skill that runs the check and the SafeRx MCP server.",
   "author": {
     "name": "SafeRx",
     "url": "https://saferx.care"
