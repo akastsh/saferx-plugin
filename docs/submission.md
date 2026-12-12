@@ -50,7 +50,7 @@ Still to do:
 - **At least three example prompts:** use the three default prompts in `plugin.json`. The agent test covered the same kinds of question, but run these three as written in Claude before submitting.
 - **Listing text:** a one-liner (200 characters at most), a description (2,000 at most), one to five categories, a documentation URL (https://saferx.care), and a permanent URL slug ("saferx").
 - **Health information:** Anthropic's policy treats healthcare as high risk. It asks for clear disclosure to the person; the card's disclaimer and "Not clinically reviewed" label cover that. Say so in the data-handling answers.
-- **The plugin:** submitted separately, from this repository, after the connector, through the same portal.
+- **The plugin:** submitted separately through the same portal, from the `claude/` folder of this repository (Plugin bundle → `akastsh/saferx-plugin`, folder `claude`). The directory accepts only Markdown, text, JSON, YAML and images from an organization that isn't Verified, and it scans the whole folder it is given: at the root it refused `mcp.json`, `scripts/package-openai.sh` and the screenshots. So `claude/` holds just the manifest (with the MCP server listed in `plugin.json`), a copy of the skill, a README and the licence, and the Claude Code marketplace points at it. `scripts/check-claude-copy.sh` fails if the copied skill or licence drifts from the root one.
 
 ## MCP Registry (registry.modelcontextprotocol.io)
 
