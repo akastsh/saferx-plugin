@@ -13,6 +13,16 @@ Every submission uses the production server, `https://saferx.care/mcp`, so it wa
 
 ## ChatGPT (platform.openai.com/plugins)
 
+OpenAI changed the flow (guide read 2026-12-12: https://developers.openai.com/plugins/deploy/submission). The portal now takes a ZIP of the plugin package and connects the MCP server from it:
+
+1. Build the ZIP: `./scripts/package-openai.sh` writes `dist/saferx-<version>.zip` (plugin.json at the root, mcp.json, skills/, the logo, README and LICENSE).
+2. In the portal, choose **Upload new or existing plugin**, pick the verified developer identity, and upload the ZIP. The draft opens.
+3. **Metadata & Skills** lists any findings in the package; fix them and upload a corrected ZIP.
+4. **MCPs**: connect `https://saferx.care/mcp` with no authentication (mcp.json already says `auth.type: "none"`, which OpenAI requires for a new public submission). The portal then shows a domain challenge token: set it as `OPENAI_APPS_CHALLENGE_TOKEN` in Vercel's production settings, redeploy, confirm `https://saferx.care/.well-known/openai-apps-challenge` returns only the token, then verify in the portal. The tool scan follows.
+5. Add the demo video's link as `review.demo_recording_url` in plugin.json and upload the ZIP again, then **Submit for review** and complete the attestations. After approval, **Publish plugin**.
+
+After publication OpenAI rescans the server daily, so tool changes need no new ZIP (use **Rescan** after a deploy); listing or skill changes do. The server's address cannot change without support.
+
 Ready:
 - The organization is verified (2026-12-11).
 - `plugin.json` holds the name, a 27-character short description (the limit is 30), the long description, the category, the logo, three default prompts, and the website, support, privacy and terms URLs.
@@ -23,7 +33,6 @@ Ready:
 
 Still to do:
 - **A demo video URL (required).** A 60-second screen recording of a check in ChatGPT; the script is under "Demo video script" below.
-- **Release notes** for version 1.0.0.
 - **Domain verification:** the portal gives a token, and SafeRx serves it as plain text at `/.well-known/openai-apps-challenge` on the server's domain. The route is built (saferx #68) and answers 404 until `OPENAI_APPS_CHALLENGE_TOKEN` is set in Vercel's production settings. Developers report that the check needs a direct 200 at the domain's root, with no redirect, so the server address must be settled first (see "Server address" below).
 - **Health information:** OpenAI's rules say plugins must not collect or process protected health information. SafeRx takes item names only and refuses doses, which the privacy page says. Mention this in the review notes.
 - **Card design:** settled on 2026-12-11 (saferx #64). In chats the card uses the host's font and background, opens as a short summary with "See full result" in full screen, and keeps High Risk warning signs in view.

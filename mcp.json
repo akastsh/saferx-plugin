@@ -3,7 +3,14 @@
   "mcpServers": {
     "saferx": {
       "type": "streamable-http",
-      "url": "https://saferx.care/mcp"
+      "url": "https://saferx.care/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
     }
   }
 }

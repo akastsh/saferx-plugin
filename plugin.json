@@ -36,7 +36,7 @@
         "defaultPrompt": [
           "Check with SafeRx: can I take ibuprofen with warfarin?",
           "Does alcohol interact with sertraline? Use SafeRx.",
-          "Show me what a SafeRx card looks like."
+          "Can I take St John's wort with sertraline? Use SafeRx."
         ],
         "brandColor": "#906AF3",
         "logo": "./assets/logo.png",
@@ -95,6 +95,9 @@
           ]
         },
         "commerce": false
+      },
+      "publication": {
+        "release_notes": "First release. Ask whether two to ten medicines, supplements, foods or drinks may interact: your AI researches each pair, SafeRx confirms every quote on its cited page, and the result shows as a card with its sources."
       }
     }
   }

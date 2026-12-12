@@ -1,6 +1,6 @@
 ---
 name: saferx
-description: Check whether two to ten medicines, supplements, foods, drinks or everyday substances may interact, with SafeRx, and show the result as a card with cited sources. Use when someone asks whether things they take can be combined ("can I take ibuprofen with warfarin?", "is fish oil OK with my blood thinner?", "does alcohol interact with sertraline?"), names SafeRx, or wants to see a SafeRx card. Not for doses, diagnoses or whether to start or stop a treatment.
+description: Check whether two to ten medicines, supplements, foods, drinks or everyday substances may interact, with SafeRx, and show the result as a card with cited sources. Use when someone asks whether things they take can be combined ("can I take ibuprofen with warfarin?", "is fish oil OK with my blood thinner?", "does alcohol interact with sertraline?") or names SafeRx. Not for doses, diagnoses or whether to start or stop a treatment.
 license: MIT
 compatibility: Needs the SafeRx MCP server (https://saferx.care/mcp, Streamable HTTP, no sign-in) and web access to read the sources it allows.
 metadata:
