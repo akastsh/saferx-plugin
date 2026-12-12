@@ -69,7 +69,7 @@ Record in ChatGPT with SafeRx connected, the default model, and a clean chat. No
 
 ## Order at go-live
 
-1. Merge the saferx stack, with #53 (the dose check) before or with it, and deploy production. Swap Vercel's domains (saferx.care serves, www.saferx.care redirects to it), confirm `curl -I https://saferx.care/mcp` is not a redirect and `curl -I https://www.saferx.care/` answers 308 (a 301 would turn the portfolio form POST into a GET), and run `node scripts/mcp-smoke.mjs https://saferx.care/mcp`. Set `OPENAI_APPS_CHALLENGE_TOKEN` when OpenAI's portal shows the token.
+1. **Done 2026-12-12** (saferx #83; smoke test passed; `OPENAI_APPS_CHALLENGE_TOKEN` still waits for OpenAI's portal). Merge the saferx stack, with #53 (the dose check) before or with it, and deploy production. Swap Vercel's domains (saferx.care serves, www.saferx.care redirects to it), confirm `curl -I https://saferx.care/mcp` is not a redirect and `curl -I https://www.saferx.care/` answers 308 (a 301 would turn the portfolio form POST into a GET), and run `node scripts/mcp-smoke.mjs https://saferx.care/mcp`. Set `OPENAI_APPS_CHALLENGE_TOKEN` when OpenAI's portal shows the token.
 2. Make this repository public.
 3. Submit to ChatGPT, then to Claude's connector directory, then the Claude plugin, then the MCP Registry.
 4. Remove the preview.saferx.care alias and its DNS record.
