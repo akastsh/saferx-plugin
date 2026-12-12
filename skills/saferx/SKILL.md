@@ -26,7 +26,7 @@ Send item names only. Leave out doses, strengths, schedules, ages, conditions, n
 
 ## Steps
 
-The SafeRx tools are `saferx_plan_check`, `saferx_lookup_all_evidence`, `saferx_lookup_evidence`, `saferx_submit_check` and `saferx_show_demo`.
+The SafeRx tools are `saferx_plan_check`, `saferx_lookup_all_evidence`, `saferx_lookup_evidence`, and `saferx_submit_check`.
 
 1. **Plan.** Call `saferx_plan_check` with the items. It returns what each name matched (so a brand or misspelling shows up early), items that share an ingredient, every pair you must cover, the research rules, the allowed source sites and the risk levels. Follow the rules it returns; they are the ones the check applies.
 2. **Look up evidence.** Call `saferx_lookup_all_evidence` once with the same items. It returns FDA label passages and PubMed human studies for every pair. If some pairs come back incomplete, call it again; finished lookups return quickly. Use `saferx_lookup_evidence` for one pair that needs more.
@@ -36,7 +36,7 @@ The SafeRx tools are `saferx_plan_check`, `saferx_lookup_all_evidence`, `saferx_
 
 A check can take a few minutes. Tell the person you're researching rather than going quiet.
 
-To show what a card looks like without researching, call `saferx_show_demo` (case 1: warfarin, aspirin and ibuprofen; 2: sertraline, ibuprofen and alcohol; 3: sildenafil, nitroglycerin, levothyroxine and calcium carbonate). Demo results are illustrative examples, not clinically reviewed, so say so.
+SafeRx shows only cards from real checks. If someone wants to see what a card looks like, offer to check something they take, or point them to the example on https://saferx.care.
 
 ## Your reply
 
