@@ -15,7 +15,7 @@ Every submission uses the production server, `https://saferx.care/mcp`, so it wa
 
 OpenAI changed the flow (guide read 2026-12-12: https://developers.openai.com/plugins/deploy/submission). The portal now takes a ZIP of the plugin package and connects the MCP server from it:
 
-1. Build the ZIP: `./scripts/package-openai.sh` writes `dist/saferx-<version>.zip` (plugin.json at the root, mcp.json, skills/, the logo, README and LICENSE).
+1. Build the ZIP: `./scripts/package-openai.sh` writes `dist/saferx-<version>.zip` (plugin.json at the root, mcp.json, the logo and LICENSE). It leaves the skill out: on the first upload (2026-12-12) OpenAI's skill check said health and medical skills are out of scope for its skill ecosystem, so the ChatGPT plugin is the MCP server alone.
 2. In the portal, choose **Upload new or existing plugin**, pick the verified developer identity, and upload the ZIP. The draft opens.
 3. **Metadata & Skills** lists any findings in the package; fix them and upload a corrected ZIP.
 4. **MCPs**: connect `https://saferx.care/mcp` with no authentication (mcp.json already says `auth.type: "none"`, which OpenAI requires for a new public submission). The portal then shows a domain challenge token: set it as `OPENAI_APPS_CHALLENGE_TOKEN` in Vercel's production settings, redeploy, confirm `https://saferx.care/.well-known/openai-apps-challenge` returns only the token, then verify in the portal. The tool scan follows.
