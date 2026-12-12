@@ -10,7 +10,7 @@ metadata:
 
 # SafeRx interaction checks
 
-SafeRx checks whether two to ten medicines, supplements, foods, drinks or everyday substances may interact. You do the research; SafeRx gives you the rules, free government evidence, and a check that only lets a result through when every quote is on its cited page and the result follows the rules. The person sees the result as a card.
+SafeRx checks whether two to ten medicines, supplements, foods, drinks or everyday substances may interact. You do the research; SafeRx gives you the rules, public government evidence, and a check that only lets a result through when every quote is on its cited page and the result follows the rules. The person sees the result as a card.
 
 SafeRx gives general information. It does not diagnose or prescribe, and decisions stay with a doctor or pharmacist.
 
