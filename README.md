@@ -76,7 +76,7 @@ Just ask, and mention SafeRx. For example:
 - "Check with SafeRx: can I take ibuprofen with warfarin?"
 - "Does alcohol interact with sertraline? Use SafeRx."
 - "Is it OK to take fish oil, aspirin and warfarin together? Check with SafeRx."
-- "Show me what a SafeRx card looks like."
+- "Can I take St John's wort with sertraline? Use SafeRx."
 
 Name the items only. Leave out doses and anything about yourself. A check can take a few minutes.
 
