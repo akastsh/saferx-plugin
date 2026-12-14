@@ -6,9 +6,7 @@ SafeRx gives general information, not medical advice. It never says a combinatio
 
 This plugin holds:
 
-- **A skill**, [`skills/saferx`](skills/saferx/SKILL.md). It tells Claude when to use SafeRx, how to run a check, and how to talk about the result.
-- **The SafeRx MCP server**, `https://saferx.care/mcp` (Streamable HTTP, no sign-in), listed in `.claude-plugin/plugin.json`.
+- **A skill** that tells Claude when to use SafeRx, how to run a check, and how to talk about the result.
+- **The SafeRx MCP server** (Streamable HTTP, no sign-in), which the plugin connects.
 
-Only the names of the items being checked reach SafeRx, never doses or personal details. See the [privacy policy](https://saferx.care/privacy).
-
-More at [saferx.care](https://saferx.care). Other apps and install steps: [the repository's README](https://github.com/akastsh/saferx-plugin#readme).
+Only the names of the items being checked reach SafeRx, never doses or personal details. The privacy policy and terms are on the SafeRx website.
