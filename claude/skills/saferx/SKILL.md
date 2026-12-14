@@ -2,9 +2,8 @@
 name: saferx
 description: Check whether two to ten medicines, supplements, foods, drinks or everyday substances may interact, with SafeRx, and show the result as a card with cited sources. Use when someone asks whether things they take can be combined ("can I take ibuprofen with warfarin?", "is fish oil OK with my blood thinner?", "does alcohol interact with sertraline?") or names SafeRx. Not for doses, diagnoses or whether to start or stop a treatment.
 license: MIT
-compatibility: Needs the SafeRx MCP server (https://saferx.care/mcp, Streamable HTTP, no sign-in) and web access to read the sources it allows.
+compatibility: Needs the SafeRx MCP server, which this plugin connects (Streamable HTTP, no sign-in), and web access to read the sources it allows.
 metadata:
-  homepage: https://saferx.care
   version: 1.0.0
 ---
 
@@ -36,7 +35,7 @@ The SafeRx tools are `saferx_plan_check`, `saferx_lookup_all_evidence`, `saferx_
 
 A check can take a few minutes. Tell the person you're researching rather than going quiet.
 
-SafeRx shows only cards from real checks. If someone wants to see what a card looks like, offer to check something they take, or point them to the example on https://saferx.care.
+SafeRx shows only cards from real checks. If someone wants to see what a card looks like, offer to check something they take, or point them to the example on the SafeRx website.
 
 ## Your reply
 
@@ -51,4 +50,4 @@ These rules also come with every result. Follow them in your own words around th
 
 ## Without the SafeRx server
 
-If the SafeRx tools aren't available, say that SafeRx isn't connected, and that it can be added to the AI app as a connector or MCP server at `https://saferx.care/mcp`, with no sign-in. Steps for each app are at https://saferx.care/#get-started. Don't present your own answer as a SafeRx check, and don't draw a card yourself.
+If the SafeRx tools aren't available, say that SafeRx isn't connected, and that turning on the SafeRx plugin, or adding SafeRx as a connector, connects it with no sign-in. Don't present your own answer as a SafeRx check, and don't draw a card yourself.
