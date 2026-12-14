@@ -1,6 +1,6 @@
 # Submitting SafeRx to the directories
 
-Status as of 2026-12-12 (the go-live order at the end says where each submission stands). Rules were read from OpenAI's and Anthropic's current docs on that day; check each portal again before submitting, because both change often.
+Status as of 2026-12-14 (the go-live order at the end says where each submission stands). Rules were read from OpenAI's and Anthropic's current docs on that day; check each portal again before submitting, because both change often.
 
 Every submission uses the production server, `https://saferx.care/mcp`, so it waits until SafeRx goes live. OpenAI does not allow the server's address to change after approval.
 
@@ -82,7 +82,7 @@ Record in ChatGPT with SafeRx connected, the default model, and a clean chat. No
 2. **Done.** Make this repository public.
 3. Submit:
    - **ChatGPT: submitted 2026-12-12.** Domain verified, the four tools scanned, the demo video at https://saferx.care/review/chatgpt-demo.mp4. The listing names the verified individual identity as publisher.
-   - **Claude connector directory: filled in 2026-12-12, waiting for Arturo's policy acknowledgements and Submit.** The live server is added as the "SafeRx" custom connector in Arturo's Claude account; the form's step 2 suggests `annotations.title` on each tool, left for after OpenAI's review so the tools don't change mid-review.
-   - **Claude plugin: filled in 2026-12-12 from `claude/`, waiting for Arturo's attestations and Submit.** Validation passed (four listing-field warnings that need no action).
+   - **Claude connector directory: filled in again 2026-12-14, waiting for Arturo's policy acknowledgements and Submit.** The 2026-12-12 form was never saved: the portal keeps a draft only in its browser tab. The new draft is in the agent Chrome profile (`~/.local/bin/agent-chrome`), at step 6 of 7, with the same answers as before. The live server is added as the "SafeRx" custom connector in Arturo's Claude account; the form's step 2 suggests `annotations.title` on each tool, left for after OpenAI's review so the tools don't change mid-review.
+   - **Claude plugin: refused by the directory's automatic policy check on 2026-12-13** (v1.0.0, main @ 487fa8b). Reason: "Files with commands or web addresses" in `skills/saferx/SKILL.md`, `.claude-plugin/plugin.json` and `README.md` of `claude/`. The check refuses web addresses and words such as "download" or "install" in a plugin's text; link fields in plugin.json may keep addresses only if no other text names that file or field, and `claude/README.md` names plugin.json. To fix: push a version without them, or appeal once (open until 2027-06-13).
    - **MCP Registry: published 2026-12-12** as `care.saferx/saferx` 1.0.0, by DNS: the TXT record on saferx.care holds the public key, and the private key is `MCP_REGISTRY_PRIVATE_KEY` in the saferx checkout's `.env.local`. To publish a new version: `mcp-publisher login dns --domain saferx.care --private-key "$MCP_REGISTRY_PRIVATE_KEY"`, then `mcp-publisher publish` from this repository.
 4. **Done 2026-12-12.** Remove the preview.saferx.care domain from Vercel and its DNS record from Porkbun.
